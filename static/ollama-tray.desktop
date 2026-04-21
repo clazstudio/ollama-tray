@@ -1,0 +1,8 @@
+[Desktop Entry]
+Name=Ollama Tray Icon
+Categories=System;AI
+Exec=ollama-tray
+Icon=ollama
+Terminal=false
+Type=Application
+X-LXQt-Need-Tray=true
