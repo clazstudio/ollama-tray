@@ -3,11 +3,11 @@ package main
 import (
 	"fmt"
 
+	"github.com/atotto/clipboard"
 	"github.com/dustin/go-humanize"
 	"github.com/energye/systray"
-	"golang.design/x/clipboard"
 
-	"klazarev.com/x/ollama-tray/static"
+	"github.com/clazstudio/ollama-tray/static"
 )
 
 func buildRunningModelMenu(model OllamaModel) {
@@ -30,7 +30,7 @@ func buildRunningModelMenu(model OllamaModel) {
 
 	mCopy := mModel.AddSubMenuItem("Copy model name", "")
 	mCopy.Click(func() {
-		clipboard.Write(clipboard.FmtText, []byte(model.Name))
+		clipboard.WriteAll(model.Name)
 	})
 
 	mChat := mModel.AddSubMenuItem("Open chat", "")

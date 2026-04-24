@@ -7,7 +7,7 @@ import (
 	"os/exec"
 	"time"
 
-	"github.com/fuguohong1024/systemctl"
+	"github.com/taigrr/systemctl"
 )
 
 var terminals = []string{os.Getenv("TERMINAL"),

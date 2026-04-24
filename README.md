@@ -1,6 +1,6 @@
 # Ollama Tray Icon
 
-Simple linux app that creates tray icon applet for `ollama` cli with features:
+Simple linux app that creates tray icon applet for [ollama cli](https://docs.ollama.com/cli) with features:
 
 - Service status: active/stopped, enabled/disabled (systemctl)
 - Enable, disable, start, stop and restart service (systemctl)
@@ -17,7 +17,7 @@ Tray icon meaning:
 
 ## Installation
 
-1. Build or download binary
+1. Build or download binary from Releases
 2. Copy binary `ollama-tray` somewhere
 3. Copy `static/ollama-tray.desktop` to `~/.config/autostart` (optional)
 4. Edit `Exec` inside `~/.config/autostart/ollama-tray.desktop` for your preferences and binary path
@@ -33,5 +33,9 @@ use `ollama-tray --help` for more properties
 ## Building
 
 ```sh
-go build -o ./build/ollama-tray ./src
+go build -o ollama-tray
 ```
+
+## TODO
+
+- [ ] install script?

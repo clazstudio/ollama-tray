@@ -3,11 +3,11 @@ package main
 import (
 	"flag"
 	"fmt"
+	"os"
 	"reflect"
 	"time"
 
 	"github.com/energye/systray"
-	"golang.design/x/clipboard"
 )
 
 type Config struct {
@@ -27,6 +27,7 @@ type Status struct {
 	UsedVram      uint64
 }
 
+var Version = "v0.2-dev"
 var AppConfig Config
 var AppStatus Status
 
@@ -39,15 +40,15 @@ func main() {
 	flag.StringVar(&AppConfig.Binary, "cli", "ollama", "ollama cli binary")
 	flag.IntVar(&AppConfig.PollInterval, "poll", 5, "poll interval in seconds")
 	flag.StringVar(&AppConfig.TerminalArg, "term", "-e", "terminal argument to pass command")
+	flag.BoolFunc("version", "show ollama-tray version", func(_ string) error {
+		fmt.Printf("ollama-tray version %s\n", Version)
+		os.Exit(0)
+		return nil
+	})
 	flag.Parse()
 	fmt.Printf("Config: %+v\n", AppConfig)
 
 	InitTerminal()
-
-	err := clipboard.Init()
-	if err != nil {
-		panic(err)
-	}
 
 	systray.Run(onReady, onExit)
 }

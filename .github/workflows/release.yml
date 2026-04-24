@@ -2,9 +2,8 @@ name: Publish release
 
 on:
   push:
-    branches: [ "main" ]
     tags:
-      - 'v*'
+      - "v*"
 
 permissions:
   contents: write
@@ -14,26 +13,23 @@ jobs:
     runs-on: ubuntu-latest
     if: github.ref_type == 'tag'
     steps:
-    - uses: actions/checkout@v6
+      - uses: actions/checkout@v6
 
-    - name: Install deps
-      run: sudo apt install -y libx11-dev
-    
-    - name: Set up Go
-      uses: actions/setup-go@v6
-      with:
-        go-version: '1.26.2'
+      - name: Set up Go
+        uses: actions/setup-go@v6
+        with:
+          go-version: "1.26.2"
 
-    - name: Build
-      run: go build -o ollama-tray ./src
+      - name: Build
+        run: go build -o ollama-tray -ldflags "-X main.Version=$GITHUB_REF_NAME"
 
-    - name: Upload artifact
-      uses: actions/upload-artifact@v7
-      with:
-        name: ollama-tray
-        path: ollama-tray
+      - name: Upload artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: ollama-tray
+          path: ollama-tray
 
-    - name: Release
-      uses: softprops/action-gh-release@v3
-      with:
-        files: ollama-tray
+      - name: Release
+        uses: softprops/action-gh-release@v3
+        with:
+          files: ollama-tray
