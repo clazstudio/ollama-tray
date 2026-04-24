@@ -18,7 +18,7 @@ Tray icon meaning:
 ## Installation
 
 1. Build or download binary from Releases
-2. Copy binary `ollama-tray` somewhere
+2. Copy binary `ollama-tray` somewhere, make it executable `chmod +x ollama-tray`
 3. Copy `static/ollama-tray.desktop` to `~/.config/autostart` (optional)
 4. Edit `Exec` inside `~/.config/autostart/ollama-tray.desktop` for your preferences and binary path
 
