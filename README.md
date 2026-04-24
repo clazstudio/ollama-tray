@@ -17,25 +17,40 @@ Tray icon meaning:
 
 ## Installation
 
-1. Build or download binary from Releases
-2. Copy binary `ollama-tray` somewhere, make it executable `chmod +x ollama-tray`
-3. Copy `static/ollama-tray.desktop` to `~/.config/autostart` (optional)
-4. Edit `Exec` inside `~/.config/autostart/ollama-tray.desktop` for your preferences and binary path
+### One-liner (recommended)
 
-Example for `Exec` value to use `konsole` for launching ollama and 10 seconds poll interval
+```sh
+curl -fsSL https://raw.githubusercontent.com/clazstudio/ollama-tray/main/install.sh | sh
+```
+
+Installs the latest release binary to `~/.local/bin/ollama-tray` and optionally sets up autostart.
+
+**Options via environment variables:**
+
+```sh
+# Custom install directory
+INSTALL_DIR=/usr/local/bin curl -fsSL https://raw.githubusercontent.com/clazstudio/ollama-tray/main/install.sh | sh
+
+# Enable autostart without prompt
+AUTOSTART=1 curl -fsSL https://raw.githubusercontent.com/clazstudio/ollama-tray/main/install.sh | sh
+```
+
+### Manual
+
+1. Download binary from [Releases](https://github.com/clazstudio/ollama-tray/releases/latest)
+2. `chmod +x ollama-tray` and move it somewhere in your `$PATH`
+3. Optionally copy `static/ollama-tray.desktop` to `~/.config/autostart` and update the `Exec` path
+
+Example `Exec` value to use `konsole` and a 10-second poll interval:
 
 ```sh
 TERMINAL=konsole ~/.local/bin/ollama-tray -poll 10
 ```
 
-use `ollama-tray --help` for more properties
+Use `ollama-tray --help` for all options.
 
 ## Building
 
 ```sh
 go build -o ollama-tray
 ```
-
-## TODO
-
-- [ ] install script?
