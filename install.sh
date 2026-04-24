@@ -12,15 +12,11 @@ info()  { printf '  \033[32m✓\033[0m %s\n' "$1"; }
 warn()  { printf '  \033[33m!\033[0m %s\n' "$1"; }
 die()   { printf '\n\033[31mError:\033[0m %s\n' "$1" >&2; exit 1; }
 
-# ── Pre-flight checks ──────────────────────────────────────────────────────────
-
 [ "$(uname -s)" = "Linux" ] || die "Only Linux is supported"
 
 for cmd in curl sed; do
     command -v "$cmd" >/dev/null 2>&1 || die "Required command not found: $cmd"
 done
-
-# ── Fetch latest release ───────────────────────────────────────────────────────
 
 step "Fetching latest release"
 RESPONSE=$(curl -fsSL "https://api.github.com/repos/${REPO}/releases/latest") \
@@ -29,8 +25,6 @@ VERSION=$(printf '%s' "$RESPONSE" \
     | sed -n 's/.*"tag_name"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p')
 [ -n "$VERSION" ] || die "Could not determine latest version"
 info "Version: $VERSION"
-
-# ── Download binary ────────────────────────────────────────────────────────────
 
 step "Downloading $BINARY"
 TMP=$(mktemp)
@@ -42,8 +36,6 @@ curl -fsSL --progress-bar \
 chmod 755 "$TMP"
 mv "$TMP" "$INSTALL_PATH"
 info "Installed to $INSTALL_PATH"
-
-# ── Autostart (.desktop) ───────────────────────────────────────────────────────
 
 setup_autostart() {
     mkdir -p "$AUTOSTART_DIR"
@@ -61,8 +53,6 @@ if [ "${AUTOSTART:-}" = "1" ]; then
 elif [ "${AUTOSTART:-}" = "0" ]; then
     info "Skipped (AUTOSTART=0)"
 else
-    # When run as "curl ... | sh", stdin is the pipe — read would consume
-    # script bytes instead of keyboard input, so restrict prompt to a real tty.
     if [ -t 0 ]; then
         printf '  Set up autostart on login? [y/N] '
         read -r ans </dev/tty
@@ -74,8 +64,6 @@ else
         warn "Skipped — run with AUTOSTART=1 to enable, AUTOSTART=0 to suppress this message"
     fi
 fi
-
-# ── PATH reminder ──────────────────────────────────────────────────────────────
 
 step "Done"
 printf '\n  Run: \033[1m%s\033[0m\n' "$INSTALL_PATH"
